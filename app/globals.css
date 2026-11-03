@@ -237,6 +237,42 @@ p { margin: 0; }
 }
 .prize .emoji { font-size: 44px; line-height: 1; }
 .prize:hover { background: rgba(158, 17, 26, 0.3); transform: translateY(-2px); }
+.prize[aria-pressed="true"] {
+  background: rgba(158, 17, 26, 0.38);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 22px rgba(230, 195, 106, 0.25);
+}
+.prize[aria-pressed="true"]::after {
+  content: "✓ selecionado";
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 6px;
+  background: var(--surface);
+  animation: rise 0.25s ease both;
+}
+.confirm strong { color: var(--gold); }
+.confirm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.confirm-actions .btn { flex: 1 1 150px; }
+.btn.ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.btn.ghost:hover { background: var(--glass); }
+.btn.ghost:active { transform: none; }
 
 .final {
   border: 1px dashed var(--gold);
@@ -245,6 +281,21 @@ p { margin: 0; }
   font-size: 19px;
   font-weight: 600;
   text-align: center;
+}
+.final.easter {
+  border-style: solid;
+  background: linear-gradient(160deg, rgba(230, 195, 106, 0.14), rgba(255, 122, 168, 0.08));
+  box-shadow: 0 0 40px rgba(230, 195, 106, 0.18);
+}
+.egg-tag {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 .final small {
   display: block;
@@ -288,6 +339,6 @@ p { margin: 0; }
   to { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .screen { animation: none; }
+  .screen, .confirm { animation: none; }
   .btn, .option, .prize { transition: none; }
 }

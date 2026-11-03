@@ -1,61 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { launchConfetti, launchStarshow } from "./effects";
+import { QUESTIONS } from "./questions";
 
-const QUESTIONS = [
-  {
-    q: "Em que cidade se passa a série?",
-    a: ["Miami", "Nova York", "Los Angeles", "Chicago"],
-  },
-  {
-    q: "Qual é a profissão de Dexter na polícia?",
-    a: [
-      "Analista de padrões de sangue",
-      "Médico legista",
-      "Detetive de homicídios",
-      "Perito em balística",
-    ],
-  },
-  {
-    q: "Qual é o nome da irmã adotiva de Dexter?",
-    a: ["Debra", "Rita", "Lumen", "Hannah"],
-  },
-  {
-    q: "Quem ensinou a Dexter o “Código”?",
-    a: ["Harry, seu pai adotivo", "Doakes", "Brian, seu irmão", "O Dr. Vogel"],
-  },
-  {
-    q: "Qual é o nome do barco de Dexter?",
-    a: ["Slice of Life", "Dark Passenger", "Blood Line", "Code Red"],
-  },
-  {
-    q: "Como Dexter guarda “lembranças” das suas vítimas?",
-    a: [
-      "Gotas de sangue em lâminas de vidro",
-      "Fotos em um álbum",
-      "Mechas de cabelo",
-      "Objetos pessoais em uma caixa",
-    ],
-  },
-  {
-    q: "Qual é o verdadeiro nome do Assassino da Trindade (Trinity)?",
-    a: ["Arthur Mitchell", "Travis Marshall", "Brian Moser", "Miguel Prado"],
-  },
-  {
-    q: "Qual é o nome do irmão biológico de Dexter, o Assassino do Caminhão de Gelo?",
-    a: ["Brian Mooser", "Arthur Mitchell", "Jordan Chase", "Isaak Sirko"],
-  },
-  {
-    q: "Qual é o nome do filho de Dexter com Rita?",
-    a: ["Harrison", "Cody", "Astor", "Harry"],
-  },
-  {
-    q: "Qual sargento desconfia de Dexter desde o início da série?",
-    a: ["James Doakes", "Angel Batista", "Joey Quinn", "Maria LaGuerta"],
-  },
-];
+
 const PASS_RATIO = 0.8;
 const LETTERS = ["A", "B", "C", "D"];
+
+const PRIZES = {
+  doce: { label: "Um doce", emoji: "🍬", owed: "um doce 🍬" },
+  pizza: { label: "Uma pizza", emoji: "🍕", owed: "uma pizza 🍕" },
+  "pizza-doce": { owed: "uma pizza doce 🍕🍫" },
+};
+
+/* Dois itens marcados viram o easter egg: pizza doce */
+function resolvePrize(selected) {
+  if (selected.length === 2) return "pizza-doce";
+  return selected[0] ?? null;
+}
 
 function shuffle(list) {
   const arr = [...list];
@@ -80,7 +43,9 @@ export default function Home() {
   const [attempt, setAttempt] = useState(0);
   const [picked, setPicked] = useState(null);
   const [prize, setPrize] = useState(null);
+  const [selected, setSelected] = useState([]);
   const confettiRef = useRef(null);
+  const starsRef = useRef(null);
 
   const finished = round && answers.length === round.length;
   const hits = answers.filter((a) => a.ok).length;
@@ -94,6 +59,7 @@ export default function Home() {
     setRound(newRound());
     setAnswers([]);
     setPrize(null);
+    setSelected([]);
     setAttempt((n) => n + 1);
     window.scrollTo({ top: 0 });
   }
@@ -113,9 +79,20 @@ export default function Home() {
     }, 320);
   }
 
-  function choosePrize(value) {
+  function togglePrize(value) {
+    setSelected((prev) =>
+      prev.includes(value)
+        ? prev.filter((v) => v !== value)
+        : ["doce", "pizza"].filter((v) => v === value || prev.includes(v)),
+    );
+  }
+
+  function confirmPrize() {
+    const value = resolvePrize(selected);
+    if (!value) return;
     setPrize(value);
-    launchConfetti(confettiRef.current);
+    if (value === "pizza-doce") launchStarshow(starsRef.current);
+    else launchConfetti(confettiRef.current);
   }
 
   let screen;
@@ -198,31 +175,65 @@ export default function Home() {
         </div>
         {score}
         <h2>Parabéns! Você conhece o Código de cor e ganhou um prêmio!</h2>
-        {prize ? (
-          <div className="final">
-            Escolha registrada! Seu marido te deve{" "}
-            {prize === "pizza" ? "uma pizza 🍕" : "um doce 🍬"}. Pode cobrar! ❤️
+        {prize === "pizza-doce" ? (
+          <div className="final easter" role="status">
+            <span className="egg-tag">Easter egg desbloqueado</span>
+            Por que escolher? Seu marido te deve {PRIZES[prize].owed}. Pode
+            cobrar! ❤️
+            <small>Mostre esta tela para ele como prova</small>
+          </div>
+        ) : prize ? (
+          <div className="final" role="status">
+            Escolha registrada! Seu marido te deve {PRIZES[prize].owed}. Pode
+            cobrar! ❤️
             <small>Mostre esta tela para ele como prova</small>
           </div>
         ) : (
           <>
             <p>Escolha o seu prêmio:</p>
             <div className="prizes">
-              <button
-                className="prize"
-                type="button"
-                onClick={() => choosePrize("doce")}
-              >
-                <span className="emoji">🍬</span>Um doce
-              </button>
-              <button
-                className="prize"
-                type="button"
-                onClick={() => choosePrize("pizza")}
-              >
-                <span className="emoji">🍕</span>Uma pizza
-              </button>
+              {["doce", "pizza"].map((key) => (
+                <button
+                  key={key}
+                  className="prize"
+                  type="button"
+                  aria-pressed={selected.includes(key)}
+                  onClick={() => togglePrize(key)}
+                >
+                  <span className="emoji">{PRIZES[key].emoji}</span>
+                  {PRIZES[key].label}
+                </button>
+              ))}
             </div>
+            {selected.length > 0 && (
+              <div className="confirm" role="group" aria-label="Confirmação">
+                <p>
+                  {selected.length === 2 ? (
+                    <>
+                      Os dois?! Então vai ser{" "}
+                      <strong>{PRIZES["pizza-doce"].owed}</strong>. Confirma?
+                    </>
+                  ) : (
+                    <>
+                      Você escolheu <strong>{PRIZES[selected[0]].owed}</strong>.
+                      Confirma?
+                    </>
+                  )}
+                </p>
+                <div className="confirm-actions">
+                  <button className="btn" type="button" onClick={confirmPrize}>
+                    Confirmar
+                  </button>
+                  <button
+                    className="btn ghost"
+                    type="button"
+                    onClick={() => setSelected([])}
+                  >
+                    Mudar de ideia
+                  </button>
+                </div>
+              </div>
+            )}
           </>
         )}
       </>
@@ -261,6 +272,7 @@ export default function Home() {
     <>
       <Splatter />
       <canvas ref={confettiRef} className="confetti" aria-hidden="true" />
+      <canvas ref={starsRef} className="confetti" aria-hidden="true" />
       <main>
         <section className="slide" aria-live="polite">
           <div className="screen" key={`${attempt}-${answers.length}`}>
@@ -329,54 +341,4 @@ function Splatter() {
   }, []);
 
   return <canvas ref={ref} className="splatter" aria-hidden="true" />;
-}
-
-/* Confetes */
-function launchConfetti(canvas) {
-  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    return;
-  const ctx = canvas.getContext("2d");
-  const w = (canvas.width = window.innerWidth);
-  const h = (canvas.height = window.innerHeight);
-  const colors = ["#d3262c", "#9e111a", "#f1e9e6", "#e6c36a", "#cde4e8"];
-  const pieces = Array.from({ length: 170 }, () => ({
-    x: w / 2 + (Math.random() - 0.5) * w * 0.3,
-    y: h * 0.35,
-    vx: (Math.random() - 0.5) * 12,
-    vy: -Math.random() * 13 - 4,
-    s: 5 + Math.random() * 6,
-    rot: Math.random() * Math.PI,
-    vr: (Math.random() - 0.5) * 0.3,
-    c: colors[Math.floor(Math.random() * colors.length)],
-    round: Math.random() < 0.3,
-  }));
-  const startedAt = performance.now();
-
-  function frame(now) {
-    const t = now - startedAt;
-    ctx.clearRect(0, 0, w, h);
-    for (const p of pieces) {
-      p.vy += 0.28;
-      p.vx *= 0.99;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.rot += p.vr;
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, 1 - t / 4200);
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.c;
-      if (p.round) {
-        ctx.beginPath();
-        ctx.arc(0, 0, p.s / 2, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
-      }
-      ctx.restore();
-    }
-    if (t < 4200) requestAnimationFrame(frame);
-    else ctx.clearRect(0, 0, w, h);
-  }
-  requestAnimationFrame(frame);
 }
