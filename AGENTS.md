@@ -9,23 +9,26 @@ Todo o texto da interface, da documentação e das mensagens de commit é em **p
 ## Comandos
 
 ```bash
-npm start    # servidor (porta em PORT, padrão 3000)
-npm run dev  # servidor reiniciando a cada alteração
+npm run dev    # servidor de desenvolvimento
+npm run build  # build de produção; rode antes de dar algo como pronto
+npm start      # serve o build
 ```
 
 ## Convenções
 
-- **Mantenha o projeto simples.** Use Node.js puro, com os módulos nativos (`node:http`, `node:fs` etc.), e não adicione frameworks, pacotes do npm nem testes sem o usuário pedir.
-- O projeto usa ES modules (`"type": "module"`).
-- Páginas usam HTML e CSS sem build. Defina cores como variáveis em `:root` e suporte tema claro e escuro.
+- **Mantenha o projeto simples.** As únicas dependências são `next`, `react` e `react-dom`. Não adicione outros pacotes nem testes sem o usuário pedir.
+- Next.js com App Router e JavaScript (sem TypeScript). As versões ficam fixas em `package.json`.
+- **Em arquivos `page.js` e `layout.js`, exporte só o que o Next aceita** (o componente padrão, `metadata` etc.). O que precisar ser reaproveitado fica em outro módulo.
+- Prefira Server Components. Use `"use client"` só quando houver estado, efeitos ou eventos do navegador.
+- Estilos em CSS puro. Defina cores como variáveis em `:root` e suporte tema claro e escuro.
 - **Toda animação deve respeitar `prefers-reduced-motion`.**
 
 ## Verificação
 
-- Sem testes automatizados, confira as mudanças subindo o servidor e abrindo a página.
+- Sem testes automatizados, confira as mudanças com `npm run build` e abrindo a página no navegador.
 - Para ver páginas e animações de verdade, use um navegador headless (por exemplo, Playwright) instalado **fora** do projeto, sem adicioná-lo ao `package.json`.
 - Confira em viewport de celular e de desktop.
-- Encerre o servidor antigo antes de subir outro. Não use `pkill -f` com um padrão que também apareça no comando atual, senão o próprio shell é encerrado.
+- Teste com o build de produção (`npm run build` e `npm start`). O processo do `next start` aparece como `next-server`. Encerre o servidor antigo antes de subir outro, senão ele continua servindo o build anterior. Não use `pkill -f` com um padrão que também apareça no comando atual, senão o próprio shell é encerrado.
 
 ## Fluxo de trabalho
 
