@@ -2,40 +2,36 @@
 
 ## O projeto
 
-Quiz sobre a série **Dexter**, feito pelo marido de presente para a esposa. Apesar do nome do repositório (`clone-tabnews-ia`), **não é um clone do TabNews**.
+Clone do [TabNews](https://tabnews.com.br) para o [curso.dev](https://curso.dev), construído com agentes de IA. O projeto cresce aos poucos, a partir de uma base mínima.
 
-O público é uma pessoa só, então tom e conteúdo são pessoais e carinhosos. Todo o texto da interface, dos testes e das mensagens de commit é em **português do Brasil**.
+Todo o texto da interface, dos testes, da documentação e das mensagens de commit é em **português do Brasil**.
 
 ## Comandos
 
 ```bash
-npm run dev     # servidor de desenvolvimento
-npm test        # testes (Jest + jsdom)
-npm run build   # build de produção; rode antes de dar algo como pronto
-npm start       # serve o build
+npm start    # servidor (porta em PORT, padrão 3000)
+npm run dev  # servidor reiniciando a cada alteração
+npm test     # testes (node:test)
 ```
 
 ## Convenções
 
-- Projeto em Next.js com App Router e JavaScript (sem TypeScript). Versões em `package.json`.
-- **Não exporte nada além do componente padrão em `app/page.js`.** O Next restringe os exports de páginas. O que os testes precisam importar fica em módulos separados dentro de `app/`.
-- **Em `app/questions.js`, a primeira alternativa (`a[0]`) é sempre a correta.** A ordem é embaralhada só na exibição.
-- Cores são tokens em `:root` no `app/globals.css`. O tema é só escuro.
-- **Easter eggs não têm dica na interface.** A graça é ela descobrir sozinha.
-- **Toda animação deve respeitar `prefers-reduced-motion`** e terminar limpando o canvas.
+- **Node.js puro, sem dependências.** Use os módulos nativos (`node:http`, `node:test`, `node:assert` etc.). Não adicione frameworks nem pacotes do npm sem o usuário pedir.
+- O projeto usa ES modules (`"type": "module"`).
+- `server.js` exporta o `server` e só chama `listen` quando é executado diretamente. Assim os testes sobem o servidor numa porta aleatória (`listen(0)`).
+- Páginas usam HTML e CSS sem build. Defina cores como variáveis em `:root` e suporte tema claro e escuro.
+- **Toda animação deve respeitar `prefers-reduced-motion`.**
 
 ## Testes
 
-- O jsdom não implementa canvas 2D, `matchMedia` nem `scrollTo`. Os dublês ficam em `tests/setup.js` (inclui `fakeContext()`).
-- Testes de página jogam o quiz pela interface e mockam os efeitos visuais. A resposta certa vem de `QUESTIONS` (`a[0]`).
-- Para atrasos com `setTimeout`, use fake timers do Jest.
-- Para animações, controle `requestAnimationFrame` manualmente e confira as chamadas no contexto falso.
+- Testes ficam em `tests/` e rodam com `node --test`.
+- Teste o servidor por HTTP, com `fetch`, em vez de chamar funções internas.
 
 ## Verificação visual
 
-- Para ver animações de verdade, use um navegador headless (por exemplo, Playwright) instalado **fora** do projeto, sem adicioná-lo ao `package.json`.
-- Teste com um build de produção numa viewport de celular, além da de desktop.
-- O processo do `next start` aparece como `next-server`. Encerre o servidor antigo antes de subir outro, senão ele continua servindo o build anterior.
+- Para ver páginas e animações de verdade, use um navegador headless (por exemplo, Playwright) instalado **fora** do projeto, sem adicioná-lo ao `package.json`.
+- Confira em viewport de celular e de desktop.
+- Encerre o servidor antigo antes de subir outro. Não use `pkill -f` com um padrão que também apareça no comando atual, senão o próprio shell é encerrado.
 
 ## Fluxo de trabalho
 

@@ -3,22 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "description": "Implementação do https://tabnews.com.br para o https://curso.dev utilizando agentes de IA",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "test": "jest"
-  },
-  "dependencies": {
-    "next": "16.2.12",
-    "react": "19.2.9",
-    "react-dom": "19.2.9"
-  },
-  "devDependencies": {
-    "@testing-library/jest-dom": "^7.0.1",
-    "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.8",
-    "jest": "^30.5.2",
-    "jest-environment-jsdom": "^30.5.2"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
   }
 }
