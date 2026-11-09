@@ -16,7 +16,7 @@ npm start      # serve o build
 
 ## Convenções
 
-- **Mantenha o projeto simples.** As únicas dependências são `next`, `react` e `react-dom`. Não adicione outros pacotes nem testes sem o usuário pedir.
+- **Mantenha o projeto simples.** As únicas dependências são `next`, `react`, `react-dom` e `react-confetti`. Não adicione outros pacotes nem testes sem o usuário pedir.
 - Next.js com App Router e JavaScript (sem TypeScript). As versões ficam fixas em `package.json`.
 - **Em arquivos `page.js` e `layout.js`, exporte só o que o Next aceita** (o componente padrão, `metadata` etc.). O que precisar ser reaproveitado fica em outro módulo.
 - Prefira Server Components. Use `"use client"` só quando houver estado, efeitos ou eventos do navegador.

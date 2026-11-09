@@ -1,12 +1,20 @@
 :root {
   --bg: #ffffff;
   --fg: #1f2328;
+  --muted: #59636e;
+  --link: #0969da;
+  --selo-bg: #fff8c5;
+  --selo-fg: #7d4e00;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0d1117;
     --fg: #e6edf3;
+    --muted: #9198a1;
+    --link: #4493f8;
+    --selo-bg: #3b2e00;
+    --selo-fg: #f2cc60;
   }
 }
 
@@ -30,24 +38,35 @@ h1 {
   text-align: center;
 }
 
-/* Globo girando: as três faces do planeta se alternam em loop */
-.globe {
-  display: inline-grid;
-  vertical-align: -0.08em;
-  margin-left: 0.15em;
+.em-construcao {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
 }
-.globe span {
-  grid-area: 1 / 1;
-  opacity: 0;
-  animation: spin 1.8s steps(1, end) infinite;
+.selo {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--selo-bg);
+  color: var(--selo-fg);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
-.globe span:nth-child(2) { animation-delay: 0.6s; }
-.globe span:nth-child(3) { animation-delay: 1.2s; }
-@keyframes spin {
-  0% { opacity: 1; }
-  33.333% { opacity: 0; }
+.total {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
 }
-@media (prefers-reduced-motion: reduce) {
-  .globe span { animation: none; }
-  .globe span:first-child { opacity: 1; }
+.total strong {
+  color: var(--fg);
+}
+.link {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
 }
