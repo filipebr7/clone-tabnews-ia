@@ -28,7 +28,10 @@ npm start      # serve o build
 - Sem testes automatizados, confira as mudanças com `npm run build` e abrindo a página no navegador.
 - Para ver páginas e animações de verdade, use um navegador headless (por exemplo, Playwright) instalado **fora** do projeto, sem adicioná-lo ao `package.json`.
 - Confira em viewport de celular e de desktop.
-- Teste com o build de produção (`npm run build` e `npm start`). O processo do `next start` aparece como `next-server`. Encerre o servidor antigo antes de subir outro, senão ele continua servindo o build anterior. Não use `pkill -f` com um padrão que também apareça no comando atual, senão o próprio shell é encerrado.
+- Teste com o build de produção (`npm run build` e `npm start`). Encerre o servidor antigo antes de subir outro, senão ele continua servindo o build anterior e o `npm start` novo falha com `EADDRINUSE`.
+  - O processo do `next start` se chama `next-server (v<versão>)`, então `pkill -x next-server` não o encontra. Use `kill $(pgrep next-server)` e confira com `pgrep next-server` (sem saída = encerrado).
+  - Não use `pkill -f` com um padrão que também apareça no comando atual, senão o próprio shell é encerrado.
+  - Depois de subir, confira no log do `npm start` se apareceu `✓ Ready`.
 
 ## Fluxo de trabalho
 
