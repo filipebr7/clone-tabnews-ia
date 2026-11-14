@@ -1,12 +1,17 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import ReactConfetti from "react-confetti";
+
+// Carregado sob demanda: quem prefere menos movimento nem baixa a biblioteca.
+const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function Confete() {
   const [tamanho, setTamanho] = useState(null);
+  const [terminou, setTerminou] = useState(false);
 
   useEffect(() => {
+    if (terminou) return;
     // Quem pediu menos movimento não vê o confete.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -15,9 +20,10 @@ export default function Confete() {
     atualizar();
     window.addEventListener("resize", atualizar);
     return () => window.removeEventListener("resize", atualizar);
-  }, []);
+  }, [terminou]);
 
-  if (!tamanho) return null;
+  // Depois que o último pedaço cai, remove o canvas e o listener de resize.
+  if (!tamanho || terminou) return null;
 
   return (
     <ReactConfetti
@@ -25,6 +31,7 @@ export default function Confete() {
       height={tamanho.height}
       recycle={false}
       numberOfPieces={400}
+      onConfettiComplete={() => setTerminou(true)}
       style={{ position: "fixed", inset: 0, pointerEvents: "none" }}
       aria-hidden="true"
     />

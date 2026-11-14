@@ -3,10 +3,12 @@ const URL_CONTEUDOS =
 
 // O total de publicações vem no cabeçalho de paginação da API pública.
 // Retorna null se a API estiver fora do ar ou responder algo inesperado.
+// A resposta fica em cache por um minuto: o total não precisa ser em tempo
+// real, e assim a página é servida pronta em vez de esperar a API a cada visita.
 export async function buscarTotalDeConteudos() {
   try {
     const resposta = await fetch(URL_CONTEUDOS, {
-      cache: "no-store",
+      next: { revalidate: 60 },
       signal: AbortSignal.timeout(5000),
     });
     if (!resposta.ok) return null;

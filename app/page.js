@@ -1,9 +1,7 @@
-import { connection } from "next/server";
 import Confete from "./confete";
 import { buscarTotalDeConteudos } from "./tabnews";
 
 export default async function Home() {
-  await connection();
   const total = await buscarTotalDeConteudos();
 
   return (
