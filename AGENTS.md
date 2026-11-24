@@ -12,11 +12,13 @@ Todo o texto da interface, da documentação e das mensagens de commit é em **p
 npm run dev    # servidor de desenvolvimento
 npm run build  # build de produção; rode antes de dar algo como pronto
 npm start      # serve o build
+npm run lint   # ESLint (eslint-config-next/core-web-vitals)
+npm run format # formata os arquivos com o Prettier
 ```
 
 ## Convenções
 
-- **Mantenha o projeto simples.** As únicas dependências são `next`, `react`, `react-dom` e `react-confetti`. Não adicione outros pacotes nem testes sem o usuário pedir.
+- **Mantenha o projeto simples.** As únicas dependências são `next`, `react`, `react-dom` e `react-confetti`; as de desenvolvimento, `eslint`, `eslint-config-next`, `eslint-config-prettier` e `prettier`. Não adicione outros pacotes nem testes sem o usuário pedir.
 - Next.js com App Router e JavaScript (sem TypeScript). As versões ficam fixas em `package.json`.
 - **Em arquivos `page.js` e `layout.js`, exporte só o que o Next aceita** (o componente padrão, `metadata` etc.). O que precisar ser reaproveitado fica em outro módulo.
 - Prefira Server Components. Use `"use client"` só quando houver estado, efeitos ou eventos do navegador.
