@@ -18,7 +18,7 @@ npm run format # formata os arquivos com o Prettier
 
 ## Convenções
 
-- **Mantenha o projeto simples.** As únicas dependências são `next`, `react`, `react-dom` e `react-confetti`; as de desenvolvimento, `eslint`, `eslint-config-next`, `eslint-config-prettier` e `prettier`. Não adicione outros pacotes nem testes sem o usuário pedir.
+- **Mantenha o projeto simples.** As únicas dependências são `next`, `react`, `react-dom` e `react-confetti`; as de desenvolvimento, `eslint`, `eslint-config-next`, `eslint-config-prettier`, `prettier`, `husky` e `lint-staged`. Não adicione outros pacotes nem testes sem o usuário pedir.
 - Next.js com App Router e JavaScript (sem TypeScript). As versões ficam fixas em `package.json`.
 - **Em arquivos `page.js` e `layout.js`, exporte só o que o Next aceita** (o componente padrão, `metadata` etc.). O que precisar ser reaproveitado fica em outro módulo.
 - Prefira Server Components. Use `"use client"` só quando houver estado, efeitos ou eventos do navegador.
@@ -38,5 +38,6 @@ npm run format # formata os arquivos com o Prettier
 ## Fluxo de trabalho
 
 - Só faça commit ou push quando o usuário pedir. Ele revisa antes.
+- Um hook de pre-commit (Husky + lint-staged, configurado no `package.json`) roda ESLint e Prettier nos arquivos em stage. Se ele falhar, corrija o problema em vez de pular o hook com `--no-verify`.
 - **Mensagens de commit seguem o Conventional Commits**: `tipo(escopo opcional): descrição`, com corpo e, quando houver, rodapé `BREAKING CHANGE:`. Tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - O trabalho é integrado na `main`. Branches de feature são apagadas depois do merge.
