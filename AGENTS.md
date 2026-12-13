@@ -9,11 +9,12 @@ Todo o texto da interface, da documentação e das mensagens de commit é em **p
 ## Comandos
 
 ```bash
-npm run dev    # servidor de desenvolvimento
-npm run build  # build de produção; rode antes de dar algo como pronto
-npm start      # serve o build
-npm run lint   # ESLint (eslint-config-next/core-web-vitals)
-npm run format # formata os arquivos com o Prettier
+npm run dev          # servidor de desenvolvimento
+npm run build        # build de produção; rode antes de dar algo como pronto
+npm start            # serve o build
+npm run lint         # ESLint (eslint-config-next/core-web-vitals)
+npm run format       # formata os arquivos com o Prettier
+npm run format:check # confere a formatação sem alterar (o mesmo que roda no CI)
 ```
 
 ## Convenções
@@ -39,5 +40,6 @@ npm run format # formata os arquivos com o Prettier
 
 - Só faça commit ou push quando o usuário pedir. Ele revisa antes.
 - Um hook de pre-commit (Husky + lint-staged, configurado no `package.json`) roda ESLint e Prettier nos arquivos em stage. Se ele falhar, corrija o problema em vez de pular o hook com `--no-verify`.
+- Em todo pull request, o GitHub Actions (`.github/workflows/linting.yml`) roda dois jobs: **ESLint** (`npm run lint -- --max-warnings=0`, então avisos também reprovam) e **Prettier** (`npm run format:check`). Antes de abrir ou atualizar um PR, rode os dois comandos na máquina. Se o CI falhar, corrija na branch e faça push de novo.
 - **Mensagens de commit seguem o Conventional Commits**: `tipo(escopo opcional): descrição`, com corpo e, quando houver, rodapé `BREAKING CHANGE:`. Tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - O trabalho é integrado na `main`. Branches de feature são apagadas depois do merge.
