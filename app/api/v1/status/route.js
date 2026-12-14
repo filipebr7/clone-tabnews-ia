@@ -18,8 +18,7 @@ export async function GET() {
     updated_at: atualizadoEm,
     dependencies: {
       database: {
-        // ERRO DE PROPÓSITO: versão fixa no lugar da que vem do banco.
-        version: "18.0",
+        version: banco.version,
         max_connections: banco.max_connections,
         opened_connections: banco.opened_connections,
       },
