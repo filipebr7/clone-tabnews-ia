@@ -12,7 +12,7 @@ Todo o texto da interface, da documentação e das mensagens de commit é em **p
 npm run dev          # servidor de desenvolvimento
 npm run build        # build de produção; rode antes de dar algo como pronto
 npm start            # serve o build
-npm run lint         # ESLint (eslint-config-next/core-web-vitals)
+npm run lint         # ESLint (eslint-config-next/core-web-vitals e, nos testes, @vitest/eslint-plugin)
 npm run format       # formata os arquivos com o Prettier
 npm run format:check # confere a formatação sem alterar (o mesmo que roda no CI)
 npm test             # sobe o banco, faz o build, sobe o servidor, roda os testes do Vitest e desliga o servidor
@@ -30,7 +30,7 @@ npm run services:down # remove o contêiner do Postgres (os dados se perdem)
 
 ## Convenções
 
-- **Mantenha o projeto simples.** As únicas dependências são `next`, `react`, `react-dom`, `react-confetti` e `pg`; as de desenvolvimento, `eslint`, `eslint-config-next`, `eslint-config-prettier`, `prettier`, `husky`, `lint-staged` e `vitest`. Não adicione outros pacotes sem o usuário pedir.
+- **Mantenha o projeto simples.** As únicas dependências são `next`, `react`, `react-dom`, `react-confetti` e `pg`; as de desenvolvimento, `eslint`, `eslint-config-next`, `eslint-config-prettier`, `@vitest/eslint-plugin`, `prettier`, `husky`, `lint-staged` e `vitest`. Não adicione outros pacotes sem o usuário pedir.
 - Next.js com App Router e JavaScript (sem TypeScript). As versões ficam fixas em `package.json`.
 - **Em arquivos `page.js` e `layout.js`, exporte só o que o Next aceita** (o componente padrão, `metadata` etc.). O que precisar ser reaproveitado fica em outro módulo.
 - Prefira Server Components. Use `"use client"` só quando houver estado, efeitos ou eventos do navegador.
