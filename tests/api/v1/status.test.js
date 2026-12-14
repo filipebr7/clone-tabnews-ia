@@ -24,6 +24,11 @@ describe("GET /api/v1/status", () => {
     });
   });
 
+  // ERRO DE PROPÓSITO: teste sem expect.
+  test("responde em JSON", async () => {
+    await fetch(`${urlBase}/api/v1/status`);
+  });
+
   test("não guarda a resposta em cache", async () => {
     const primeira = await (await fetch(`${urlBase}/api/v1/status`)).json();
     await new Promise((resolver) => setTimeout(resolver, 10));
