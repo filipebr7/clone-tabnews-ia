@@ -8,9 +8,8 @@ export async function GET() {
       SELECT
         current_setting('server_version') AS version,
         current_setting('max_connections')::int AS max_connections,
-        (SELECT count(*)::int FROM pg_stat_activity WHERE datname = $1) AS opened_connections
+        (SELECT count(*)::int FROM pg_stat_activity WHERE datname = current_database()) AS opened_connections
     `,
-    values: [process.env.POSTGRES_DB],
   });
   const banco = resultado.rows[0];
 

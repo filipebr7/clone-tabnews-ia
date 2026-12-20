@@ -25,7 +25,7 @@ npm run services:down # remove o contêiner do Postgres (os dados se perdem)
 
 - Postgres 19.0 (`postgres:19.0-alpine`) roda no Docker, definido em `infra/compose.yaml`, com o contêiner `postgres-dev` na porta 5432.
 - As credenciais locais ficam em `.env.development` (`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`). O Compose lê esse arquivo e o Next o carrega no `npm run dev`. São credenciais só de desenvolvimento; nunca coloque nele segredos reais.
-- O acesso ao banco fica em `infra/database.js`, com o driver `pg`.
+- O acesso ao banco fica em `infra/database.js`, com o driver `pg`. Quando a variável `DATABASE_URL` existe (na Vercel, apontando para o Postgres do Neon), ele a usa no lugar das credenciais separadas e conecta com SSL.
 - Para abrir um console: `docker exec -it postgres-dev psql -U local_user -d local_db`.
 
 ## Convenções
