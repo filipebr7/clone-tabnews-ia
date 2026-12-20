@@ -14,16 +14,21 @@
     "lint:fix": "eslint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "next build && vitest run",
+    "test": "npm run services:up && next build && vitest run",
+    "services:up": "docker compose -f infra/compose.yaml up -d",
+    "services:stop": "docker compose -f infra/compose.yaml stop",
+    "services:down": "docker compose -f infra/compose.yaml down",
     "prepare": "husky"
   },
   "dependencies": {
     "next": "16.4.5",
+    "pg": "8.23.1",
     "react": "19.3.1",
     "react-confetti": "6.4.0",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "1.6.28",
     "eslint": "10.15.0",
     "eslint-config-next": "16.4.5",
     "eslint-config-prettier": "10.1.8",
